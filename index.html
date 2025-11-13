@@ -140,7 +140,6 @@
 
     main {
       width: 75%;
-      padding: 15px;
     }
 
 
@@ -153,7 +152,7 @@
 
     .hero-image-container img {
       width: 100%;
-      height: 700px;
+      height: 400px;
       display: block;
       margin: 0 auto;
     }
@@ -257,7 +256,6 @@
       display: flex;
       justify-content: space-around;
       padding: 20px;
-      margin-top: 40px;
     }
 
     footer div {
@@ -275,18 +273,19 @@
       text-align: center;
       padding: 10px;
       border-radius: 6px;
+      margin: auto;
     }
 
     .product img {
       width: 300px;
-      height: 300px;
+     max-height: 150px;
       object-fit: contain;
     }
 
     .price {
       font-weight: bold;
       margin: 10px 0;
-      text-align: left;
+      text-align: center;
     }
 
     .featured_p {
@@ -340,28 +339,49 @@
 
     .special-offers {
       display: flex;
-      justify-content: space-between;
-      margin: 30px 0;
+      justify-content: center;
+      align-items: stretch;
       gap: 20px;
+      flex-wrap: nowrap;
+      /* 🔹 evita que se bajen */
     }
 
     .offer {
-      flex: 1;
+      flex: 1 1 30%;
+      min-width: 270px;
+      /* 🔹 evita que sean muy angostas */
+      max-width: 300px;
+      /* 🔹 ancho ideal */
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
       text-align: center;
     }
 
     .offer img {
       width: 100%;
       border-radius: 8px;
+      margin-bottom: 10px;
+      height: 200px;
+      object-fit: cover;
     }
 
     .offer p {
-      margin-top: 5px;
-      font-weight: bold;
+      margin-top: 8px;
+      line-height: 1.4;
+      color: #333;
     }
 
     .featured p {
       text-align: left;
+    }
+
+    .offer:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
     }
 
     .categories,
@@ -378,7 +398,8 @@
       height: 8%;
       align-content: end;
     }
-       @media (max-width: 400px) {
+
+    @media (max-width: 400px) {
       .main-header {
         flex-direction: column;
         text-align: center;
@@ -421,165 +442,168 @@
         width: 100%;
       }
     }
+
     @media (max-width: 600px) {
-  .main-header {
-    flex-direction: column;
-    text-align: center;
-  }
+      .main-header {
+        flex-direction: column;
+        text-align: center;
+      }
 
-  .search {
-    margin: 10px 0;
-    width: 100%;
-  }
+      .search {
+        margin: 10px 0;
+        width: 100%;
+      }
 
-  .header-right {
-    justify-content: center;
-    flex-wrap: wrap;
-  }
+      .header-right {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
 
-  .container {
-    flex-direction: column;
-  }
+      .container {
+        flex-direction: column;
+      }
 
-  aside,
-  main {
-    width: 100%;
-    padding: 10px;
-  }
+      aside,
+      main {
+        width: 100%;
+        padding: 10px;
+      }
 
-  .categories,
-  .featured {
-    grid-template-columns: repeat(2, 1fr);
-  }
+      .categories,
+      .featured {
+        grid-template-columns: repeat(2, 1fr);
+      }
 
-  .special-offers {
-    flex-direction: column;
+      .special-offers {
+        flex-direction: column;
 
-  }
+      }
 
-  footer {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
+      footer {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
 
-  footer div {
-    width: 45%;
-    min-width: 200px;
-    margin-bottom: 20px;
-    text-align: center;
-  }
-}
-@media (max-width: 800px) {
-  .main-header {
-    flex-wrap: wrap;
-    text-align: center;
-  }
+      footer div {
+        width: 45%;
+        min-width: 200px;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+    }
 
-  .search {
-    margin: 10px 0;
-    width: 100%;
-  }
+    @media (max-width: 800px) {
+      .main-header {
+        flex-wrap: wrap;
+        text-align: center;
+      }
 
-  .header-right {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
+      .search {
+        margin: 10px 0;
+        width: 100%;
+      }
 
-  .container {
-    flex-direction: column;
-  }
+      .header-right {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
 
-  aside,
-  main {
-    width: 100%;
-  }
+      .container {
+        flex-direction: column;
+      }
 
-  .categories,
-  .featured {
-    grid-template-columns: repeat(2, 1fr);
-  }
+      aside,
+      main {
+        width: 100%;
+      }
 
-  .special-offers {
-    flex-direction: column;
-  }
+      .categories,
+      .featured {
+        grid-template-columns: repeat(2, 1fr);
+      }
 
-  footer {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
+      .special-offers {
+        flex-direction: column;
+      }
 
-  footer div {
-    width: 45%;
-    min-width: 250px;
-    margin-bottom: 20px;
-    text-align: center;
-  }
-}
-@media (max-width: 400px) {
-  .top-bar {
-    flex-direction: column;
-    text-align: center;
-    font-size: 10px;
-    padding: 5px;
-  }
+      footer {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
 
-  .main-header {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
+      footer div {
+        width: 45%;
+        min-width: 250px;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+    }
 
-  .search {
-    width: 100%;
-    margin: 10px 0;
-  }
+    @media (max-width: 400px) {
+      .top-bar {
+        flex-direction: column;
+        text-align: center;
+        font-size: 10px;
+        padding: 5px;
+      }
 
-  .search input {
-    width: 80%;
-  }
+      .main-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
 
-  .header-right {
-    flex-direction: column;
-    gap: 5px;
-    margin-top: 10px;
-  }
+      .search {
+        width: 100%;
+        margin: 10px 0;
+      }
 
-  .container {
-    flex-direction: column;
-    margin: 10px;
-  }
+      .search input {
+        width: 80%;
+      }
 
-  aside,
-  main {
-    width: 100%;
-    padding: 0;
-  }
+      .header-right {
+        flex-direction: column;
+        gap: 5px;
+        margin-top: 10px;
+      }
 
-  .hero-image-container img {
-    height: auto;
-  }
+      .container {
+        flex-direction: column;
+        margin: 10px;
+      }
 
-  .categories,
-  .featured {
-    grid-template-columns: 1fr;
-  }
+      aside,
+      main {
+        width: 100%;
+        padding: 0;
+      }
 
-  .special-offers {
-    flex-direction: column;
-    gap: 15px;
-  }
+      .hero-image-container img {
+        height: auto;
+      }
 
-  footer {
-    flex-direction: column;
-    text-align: center;
-    padding: 15px;
-  }
+      .categories,
+      .featured {
+        grid-template-columns: 1fr;
+      }
 
-  footer div {
-    width: 100%;
-    margin-bottom: 15px;
-  }
-}
+      .special-offers {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+      }
+
+      footer div {
+        width: 100%;
+        margin-bottom: 15px;
+      }
+    }
   </style>
 </head>
 
@@ -642,35 +666,35 @@
 
     <main>
       <div class="hero-image-container">
-        <img
-          src="https://casaenorden.com/wp-content/uploads/2022/12/Diseno-sin-titulo-2022-12-22T084413.391-1200x675.jpg"
+        <img src="https://www.shutterstock.com/image-photo/large-banner-view-white-modern-600nw-2287798841.jpg"
           alt="Large Cookware Set">
       </div>
 
       <div class="categories">
         <div class="product"><img
-            src="https://bfasset.costco-static.com/U447IH35/as/cc7w4h7rrrwsp8286g7p9c79/1596023-847__1?auto=webp&amp;format=jpg&width=1200&height=1200&fit=bounds&canvas=1200,1200"><button>Cookware
-            Sets ></button></div>
+            src="https://previews.123rf.com/images/urfingus/urfingus1710/urfingus171000302/87756183-set-of-saucepans-isolated-on-white-background-3d-illustration.jpg"><button>Cookware
+            Sets =></button></div>
         <div class="product"><img
-            src="https://www.deerandoak.co.uk/cdn/shop/articles/Stainless_Steel_Kitchen_Tools_1445x.png?v=1710850992">
-          <button>Cooking Utensils ></button>
+            src="https://previews.123rf.com/images/kitch/kitch1006/kitch100600171/7237343-a-set-of-saucepans-and-a-frying-pan-isolated-against-a-white-background.jpg">
+          <button>Cooking Utensils =></button>
         </div>
-        <div class="product"><img src="https://m.media-amazon.com/images/I/51UJ9EyxKVL.jpg"><button>Ovenware ></button>
-        </div>
-        <div class="product"><img src="https://www.pamperedchef.com/iceberg/com/product/101112-lg.jpg"><button>Grill
-            Pans ></button></div>
-        <div class="product"><img
-            src="https://dailycoffeenews.com/wp-content/uploads/2021/12/Loom-Coffee-Co-Roasters-3-1.jpg"><button>Roasters
-            ></button></div>
-        <div class="product"><img
-            src="https://http2.mlstatic.com/D_NQ_NP_981175-MCO73005795105_112023-O.webp"><button>Woks ></button></div>
-        <div class="product"><img src="https://m.media-amazon.com/images/I/71-YmastH6L.jpg"><button>Saucepans ></button>
+        <div class="product"><img src="https://m.media-amazon.com/images/I/51UJ9EyxKVL.jpg"><button>Ovenware =></button>
         </div>
         <div class="product"><img
-            src="https://www.lecreuset.com/on/demandware.static/-/Sites-LeCreuset-Library/default/dw5d4f2836/images/blog/products/goose/Oval-Dutch-Oven-Cerise-Pork-Roast-540x540.jpg"><button>Dutch
-            Ovens ></button></div>
+            src="https://steakchamp.de/cdn/shop/files/5010_GrillPan_sq26_04_1200x1200.jpg?v=1721839847"><button>Grill
+            Pans => </button></div>
         <div class="product"><img
-            src="https://hips.hearstapps.com/hmg-prod/images/gh-070722-best-kitchen-knives-1657205375.png?crop=0.652xw:1.00xh;0.175xw,0&resize=640:*"><button>Knives
+            src="https://www.shutterstock.com/image-illustration/coffee-roaster-machine-on-white-600nw-2464629879.jpg"><button>Roasters
+            =></button></div>
+        <div class="product"><img
+            src="https://http2.mlstatic.com/D_NQ_NP_981175-MCO73005795105_112023-O.webp"><button>Woks =></button></div>
+        <div class="product"><img src="https://m.media-amazon.com/images/I/71-YmastH6L.jpg"><button>Saucepans =></button>
+        </div>
+        <div class="product"><img
+            src="https://lerouxkitchen.com/cdn/shop/files/le_creuset_signature_round_oven_5.5_qt_-_caribbean.png?v=1713801370&width=2000"><button>Dutch
+            Ovens =></button></div>
+        <div class="product"><img
+            src="https://thumbs.dreamstime.com/b/set-sharp-knives-white-background-top-view-set-sharp-knives-white-background-149576903.jpg"><button>Knives
             ></button></div>
       </div>
       <div>
@@ -678,13 +702,13 @@
       </div>
       <div class="featured">
         <div class="product"> <img
-            src="https://bsrequipment.com/wp-content/smush-webp/2022/04/651C15FCB89B4B43B0157B57A1267B09.png.webp">
+            src="https://media.istockphoto.com/id/178176225/photo/stainless-steel-bowl.jpg?s=612x612&w=0&k=20&c=SOyfLyUcuG-FtfPfzaRiA0e2wqbF4RsjfkQAXyYQ2_A=">
           <p>Mixing Bowl</p>
           <p class="price"><span class="old-price">$96.36</span> <span class="new-price">$91.19</span> <span
               class="discount">-5%</span></p> <button class="add-to-cart">🛒 ADD TO CART</button>
         </div>
         <div class="product"> <img
-            src="https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1721863797-cuisinart-coffee-center-barista-bar-4-in-1-coffeemaker-wit-o.jpg?crop=1xw:1xh;center,top&resize=980:*">
+            src="https://media.istockphoto.com/id/120874807/photo/modern-coffee-machine-isolated-on-white-background-with-clipping-path.jpg?s=612x612&w=0&k=20&c=_X3cdr1N5Cb8VjN_44v1i6ylbgUyjiiyR1Eqa7GDkjA=">
           <p>Coffee Maker</p>
           <p class="price">$173.15</p> <button class="add-to-cart">🛒 ADD TO CART</button>
         </div>
@@ -702,71 +726,40 @@
           <p class="price">$24.15</p> <button class="add-to-cart">🛒 ADD TO CART</button>
         </div>
         <div class="product"> <img
-            src="https://hestanculinary.com/cdn/shop/files/31591_12.5_OpenSkillet_11.webp?v=1736887211&width=1080">
+            src="https://thumbs.dreamstime.com/b/copper-pan-3921618.jpg">
           <p>Copper Pan</p>
           <p class="price">$64.15</p> <button class="add-to-cart">🛒 ADD TO CART</button>
         </div>
       </div>
       <div>
-        <h2 class="featured_p">Featured products</h2>
       </div>
       <div class="featured">
-        <div class="product"> <img
-            src="https://bsrequipment.com/wp-content/smush-webp/2022/04/651C15FCB89B4B43B0157B57A1267B09.png.webp">
-          <p>Mixing Bowl</p>
-          <p class="price"><span class="old-price">$96.36</span> <span class="new-price">$91.19</span> <span
-              class="discount">-5%</span></p> <button class="add-to-cart">🛒 ADD TO CART</button>
+        <div class="special-offers">
+          <div class="offer"> <img
+              src="https://media.istockphoto.com/id/1888222333/es/foto/bandeja-paisa-plato-t%C3%ADpico-paisa-frijoles-medell%C3%ADn-antioquia-paisa.jpg?s=612x612&w=0&k=20&c=WJ9giATv9FeXWoNwcsoyGZUSz7E-Y93oD-Zwl-wzsKA="
+              alt="Oferta 1">
+            <p>Special offer</p>
+            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolore eaque sint cum quaerat impedit alias
+              soluta, placeat perferendis, deserunt quae temporibus iusto sit esse, corporis nobis reiciendis debitis!
+              Quo, magnam!</p>
+          </div>
+          <div class="offer"> <img
+              src="https://img.freepik.com/foto-gratis/primer-plano-carne-asada-salsa-verduras-patatas-fritas-plato-sobre-mesa_181624-35847.jpg?semt=ais_incoming&w=740&q=80"
+              alt="Oferta 2">
+            <p>Special offer</p>
+            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolore eaque sint cum quaerat impedit alias
+              soluta, placeat perferendis, deserunt quae temporibus iusto sit esse, corporis nobis reiciendis debitis!
+              Quo, magnam!</p>
+          </div>
+          <div class="offer"> <img
+              src="https://www.unileverfoodsolutions.com.mx/tendencias/de-mexico-para-el-mundo/platillos-mexicanos/top10-platillos/jcr:content/parsys/content-aside-footer/columncontrol_copy/columnctrl_parsys_1/textimage_copy/image.transform/jpeg-optimized/image.1592429867593.jpg"
+              alt="Oferta 3">
+            <p>Special offer</p>
+            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolore eaque sint cum quaerat impedit alias
+              soluta, placeat perferendis, deserunt quae temporibus iusto sit esse, corporis nobis reiciendis debitis!
+              Quo, magnam!</p>
+          </div>
         </div>
-        <div class="product"> <img
-            src="https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1721863797-cuisinart-coffee-center-barista-bar-4-in-1-coffeemaker-wit-o.jpg?crop=1xw:1xh;center,top&resize=980:*">
-          <p>Coffee Maker</p>
-          <p class="price">$173.15</p> <button class="add-to-cart">🛒 ADD TO CART</button>
-        </div>
-        <div class="product"> <img src="https://m.media-amazon.com/images/I/71t1guLU2lL.jpg">
-          <p>Silicone Oven Mitt</p>
-          <p class="price">$11.25</p> <button class="add-to-cart disabled">🛒 ADD TO CART</button>
-        </div>
-        <div class="product"> <img src="https://m.media-amazon.com/images/I/71CzD+eRG3L._UF894,1000_QL80_.jpg">
-          <p>Pressure Cooker</p>
-          <p class="price"><span class="old-price">$56.36</span> <span class="new-price">$54.56</span> <span
-              class="discount">-3%</span></p> <button class="add-to-cart">🛒 ADD TO CART</button>
-        </div>
-        <div class="product"> <img src="https://www.haegergroup.com/wp-content/uploads/KS-BME.010A_1-1.jpg">
-          <p>Kitchen Scale</p>
-          <p class="price">$24.15</p> <button class="add-to-cart">🛒 ADD TO CART</button>
-        </div>
-        <div class="product"> <img
-            src="https://hestanculinary.com/cdn/shop/files/31591_12.5_OpenSkillet_11.webp?v=1736887211&width=1080">
-          <p>Copper Pan</p>
-          <p class="price">$64.15</p> <button class="add-to-cart">🛒 ADD TO CART</button>
-        </div>
-      </div>
-      <div class="special-offers">
-        <div class="offer"> <img
-            src="https://media.istockphoto.com/id/1888222333/es/foto/bandeja-paisa-plato-t%C3%ADpico-paisa-frijoles-medell%C3%ADn-antioquia-paisa.jpg?s=612x612&w=0&k=20&c=WJ9giATv9FeXWoNwcsoyGZUSz7E-Y93oD-Zwl-wzsKA="
-            alt="Oferta 1">
-          <p>Special offer</p>
-          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolore eaque sint cum quaerat impedit alias
-            soluta, placeat perferendis, deserunt quae temporibus iusto sit esse, corporis nobis reiciendis debitis!
-            Quo, magnam!</p>
-        </div>
-        <div class="offer"> <img
-            src="https://img.freepik.com/foto-gratis/primer-plano-carne-asada-salsa-verduras-patatas-fritas-plato-sobre-mesa_181624-35847.jpg?semt=ais_incoming&w=740&q=80"
-            alt="Oferta 2">
-          <p>Special offer</p>
-          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolore eaque sint cum quaerat impedit alias
-            soluta, placeat perferendis, deserunt quae temporibus iusto sit esse, corporis nobis reiciendis debitis!
-            Quo, magnam!</p>
-        </div>
-        <div class="offer"> <img
-            src="https://www.unileverfoodsolutions.com.mx/tendencias/de-mexico-para-el-mundo/platillos-mexicanos/top10-platillos/jcr:content/parsys/content-aside-footer/columncontrol_copy/columnctrl_parsys_1/textimage_copy/image.transform/jpeg-optimized/image.1592429867593.jpg"
-            alt="Oferta 3">
-          <p>Special offer</p>
-          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolore eaque sint cum quaerat impedit alias
-            soluta, placeat perferendis, deserunt quae temporibus iusto sit esse, corporis nobis reiciendis debitis!
-            Quo, magnam!</p>
-        </div>
-      </div>
     </main>
   </div>
   <footer>
